@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123c36"><title>AcadOrganiza · Agenda acadêmica</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f3;color:#172f2c;font:16px/1.5 "DM Sans",Arial,sans-serif}header{background:#123c36;color:white}header>div,main,footer{max-width:1050px;margin:auto;padding:0 5%}header>div{display:flex;align-items:center;gap:.7rem;min-height:68px;font-weight:bold;letter-spacing:-.04em;font-size:1.4rem}.mark{display:inline-grid;place-items:center;width:32px;height:32px;background:#d1e9b4;color:#123c36;border-radius:8px;font-size:20px}main{padding-top:42px}h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12}h1{font-size:clamp(2.6rem,7vw,4.4rem);letter-spacing:-.06em}h2{font-size:2rem;letter-spacing:-.04em}.lead{display:flex;align-items:center;justify-content:space-between;gap:20px}.date{color:#50635c;margin-top:7px}button,input,select{font:inherit}button{cursor:pointer;border:1px solid #a9b8ad;border-radius:8px;background:#fff;padding:9px 14px;min-height:44px;color:#193f38}button:hover{background:#e9efdf}.primary{background:#195747;border-color:#195747;color:white;font-weight:bold}.primary:hover{background:#114135}.overview{display:grid;grid-template-columns:2fr 1fr 1fr;margin:26px 0 34px;border:1px solid #c4d3bf;border-radius:14px;overflow:hidden;background:#e8efdf}.stat{padding:18px 22px}.stat+.stat{border-left:1px solid #c4d3bf}.stat span,.eyebrow{display:block;font-size:.82rem;color:#3d5847}.stat strong{display:block;margin-top:4px;font-size:1.4rem;overflow-wrap:anywhere}.filters,.fields{display:grid;gap:12px}.filters{grid-template-columns:2fr 1fr 1fr;margin:18px 0}.fields{margin:15px 0}.fields label,.filters label{font-weight:bold;font-size:.87rem}input,select{display:block;background:white;width:100%;min-width:0;margin-top:4px;padding:10px;border:1px solid #85978e;border-radius:7px;color:#172f2c;min-height:44px}input[type=search]{font-size:1rem}ul{list-style:none;padding:0;margin:0}.row,.empty{background:#fff;border:1px solid #d2d9d2;border-radius:12px;padding:16px 18px;margin:10px 0}.row{display:flex;align-items:center;gap:15px}.row h3{font-size:1.08rem;overflow-wrap:anywhere}.info{flex:1;min-width:0}.meta,.empty p,footer{color:#4c6259;font-size:.91rem}.stamp{background:#edf2e7;min-width:56px;padding:8px;text-align:center;border-radius:8px}.stamp strong,.stamp span{display:block;line-height:1.15}.stamp strong{font-size:1.4rem}.stamp span{font-size:.79rem}.actions{display:flex;flex-wrap:wrap;gap:6px}.actions button{font-size:.84rem}.empty{padding:28px}.empty h3{margin-bottom:4px}.empty button{margin-top:12px}.state{font-weight:bold;color:#275939}.late{color:#893820}footer{margin:30px auto;padding-bottom:24px}dialog{width:min(440px,92vw);border:1px solid #a5b9ae;border-radius:16px;padding:24px;color:inherit}dialog::backdrop{background:#102a2366}dialog p{margin:12px 0}.buttons{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.danger{color:#91341f}.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:8px;background:white;padding:8px;z-index:2}:focus-visible{outline:3px solid #986400;outline-offset:3px}#message{min-height:1.5em;font-size:.9rem}.meta{overflow-wrap:anywhere}
+@media(max-width:720px){.row{flex-wrap:wrap}.actions{width:100%}.overview{grid-template-columns:1fr 1fr}.stat:first-child{grid-column:span 2;border-bottom:1px solid #c4d3bf}.stat:nth-child(2){border-left:0}.stat{padding:12px 16px}.filters{grid-template-columns:1fr 1fr}.filters label:first-child{grid-column:span 2}.lead{align-items:flex-start;flex-direction:column}.lead button{align-self:flex-start}main{padding-top:26px}}
+</style></head><body><a class="skip" href="#agenda">Pular para as atividades</a>
+<header><div><span class="mark" aria-hidden="true">✓</span>AcadOrganiza</div></header><main>
+<div class="lead"><div><h1>Minha agenda</h1><p class="date" id="today"></p></div><button class="primary" id="add">+ Nova atividade</button></div>
+<section class="overview" aria-label="Resumo da agenda"><div class="stat"><span>Próxima entrega</span><strong id="next"></strong></div><div class="stat"><span>Pendentes</span><strong id="pending"></strong></div><div class="stat"><span>Concluídas</span><strong id="complete"></strong></div></section>
+<h2 id="agenda" tabindex="-1">Atividades</h2><div class="filters"><label>Buscar atividade<input id="search" type="search" placeholder="Título ou disciplina"></label><label>Disciplina<select id="subject"><option value="">Todas</option></select></label><label>Situação<select id="status"><option value="">Todas</option><option value="pending">Pendentes</option><option value="done">Concluídas</option></select></label></div>
+<p id="message" role="status"></p><ul id="list"></ul><div class="empty" id="empty"><h3 id="emptyTitle"></h3><p id="hint"></p><button id="emptyAction"></button></div></main>
+<footer>Os dados ficam salvos neste navegador e dispositivo.</footer>
+<dialog id="editor" aria-labelledby="editorTitle"><form id="form"><h2 id="editorTitle">Nova atividade</h2><div class="fields"><label>Título<input name="title" required maxlength="120" autofocus></label><label>Disciplina<input name="course" required maxlength="80"></label><label>Tipo<select name="type"><option>Atividade</option><option>Prova</option><option>Trabalho</option></select></label><label>Prazo<input name="due" type="date" required></label></div><div class="buttons"><button type="button" id="cancel">Cancelar</button><button class="primary">Salvar</button></div></form></dialog>
+<dialog id="confirm" aria-labelledby="confirmTitle"><h2 id="confirmTitle">Excluir atividade?</h2><p id="question"></p><div class="buttons"><button id="keep" autofocus>Manter atividade</button><button class="danger" id="remove">Excluir</button></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const key='acadorganiza.tasks.v1';
+const form=$('form'), fields=form.elements;
+let tasks=[], editing=null, deleting=null, storageError='';
+function load(){
+  try{
+    const data=JSON.parse(localStorage.getItem(key)||'[]');
+    if(!Array.isArray(data)||!data.every(t=>t&&['id','title','course','type','due'].every(k=>typeof t[k]==='string')&&/^\d{4}-\d{2}-\d{2}$/.test(t.due)&&typeof t.done==='boolean'))throw Error();
+    tasks=data;storageError='';
+  }catch{storageError='Não foi possível ler os dados locais. Verifique o armazenamento do navegador.'}
+}
+function persist(updated){
+  if(storageError){$('message').textContent=storageError;return false}
+  try{localStorage.setItem(key,JSON.stringify(updated));tasks=updated;return true}
+  catch{$('message').textContent='Não foi possível salvar. Verifique o espaço e as permissões do navegador.';return false}
+}
+function elem(tag,value,cls){const node=document.createElement(tag);node.textContent=value;if(cls)node.className=cls;return node}
+function action(label,fn){const b=elem('button',label);b.onclick=fn;return b}
+function dateOf(value){return new Date(value+'T12:00:00')}
+function norm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR')}
+const format=(d,opts)=>d.toLocaleDateString('pt-BR',opts);
+function clearFilters(){ $('search').value='';$('subject').value='';$('status').value='';render();$('search').focus() }
+function render(notice=''){
+  const now=new Date();now.setHours(0,0,0,0);
+  $('today').textContent=format(now,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const sorted=[...tasks].sort((a,b)=>a.due.localeCompare(b.due)||a.title.localeCompare(b.title,'pt-BR'));
+  const pending=sorted.filter(t=>!t.done);
+  const next=pending.find(t=>dateOf(t.due)>=now);
+  $('next').textContent=next?format(dateOf(next.due),{day:'2-digit',month:'2-digit'})+' · '+next.title:'Nenhuma prevista';
+  $('pending').textContent=pending.length;$('complete').textContent=tasks.length-pending.length;
+  const selected=$('subject').value,courses=[...new Set(tasks.map(t=>t.course))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  $('subject').replaceChildren(new Option('Todas',''),...courses.map(c=>new Option(c,c)));
+  if(courses.includes(selected))$('subject').value=selected;
+  const q=norm($('search').value.trim()),status=$('status').value,course=$('subject').value;
+  const visible=sorted.filter(t=>norm(t.title+' '+t.course).includes(q)&&(!course||t.course===course)&&(!status||t.done===(status==='done')));
+  const list=$('list');list.replaceChildren();
+  for(const t of visible){
+    const d=dateOf(t.due),row=elem('li','','row'),stamp=elem('div','','stamp');stamp.setAttribute('aria-hidden','true');
+    stamp.append(elem('strong',format(d,{day:'2-digit'})),elem('span',format(d,{month:'short'})));
+    const info=elem('div','','info'),meta=elem('p',t.type+' · '+t.course+' · '+format(d),'meta');
+    info.append(elem('h3',t.title),meta,elem('small',t.done?'Concluída':d<now?'Pendente · prazo vencido':'Pendente',!t.done&&d<now?'late':'state'));
+    const actions=elem('div','','actions');
+    const toggle=action(t.done?'Reabrir':'Concluir',()=>{if(persist(tasks.map(v=>v.id===t.id?{...v,done:!v.done}:v))){render(t.done?'Atividade reaberta.':'Atividade concluída.');focusTask(t.id)}});
+    toggle.dataset.id=t.id;
+    actions.append(toggle,action('Editar',()=>openEditor(t)),action('Excluir',()=>{deleting=t.id;$('question').textContent='Remover “'+t.title+'” da agenda?';$('confirm').showModal()}));
+    row.append(stamp,info,actions);list.append(row);
+  }
+  $('empty').hidden=visible.length>0;
+  $('emptyTitle').textContent=tasks.length?'Nenhuma atividade encontrada':'Sua agenda está vazia';
+  $('hint').textContent=tasks.length?'Ajuste a busca ou os filtros.':'Cadastre uma prova, um trabalho ou uma atividade.';
+  $('emptyAction').textContent=tasks.length?'Limpar filtros':'Criar primeira atividade';
+  $('message').textContent=storageError||[notice,visible.length?visible.length+' de '+tasks.length+' na lista.':''].filter(Boolean).join(' ');
+}
+function focusTask(id){const button=[...document.querySelectorAll('[data-id]')].find(b=>b.dataset.id===id);(button||$('agenda')).focus()}
+function openEditor(t){
+  editing=t?.id||null;form.reset();
+  $('editorTitle').textContent=t?'Editar atividade':'Nova atividade';
+  for(const k of ['title','course','type','due']){fields[k].setCustomValidity('');if(t)fields[k].value=t[k]}
+  $('editor').showModal();fields.title.focus();
+}
+$('add').onclick=()=>openEditor();$('emptyAction').onclick=()=>tasks.length?clearFilters():openEditor();
+$('cancel').onclick=()=>$('editor').close();$('keep').onclick=()=>$('confirm').close();
+form.onsubmit=e=>{
+  e.preventDefault();
+  for(const k of ['title','course'])if(!fields[k].value.trim()){fields[k].setCustomValidity('Preencha este campo.');fields[k].reportValidity();return}
+  const existing=tasks.find(t=>t.id===editing);
+  if(editing&&!existing){$('editor').close();render('Essa atividade foi removida em outra aba.');return}
+  const task={id:existing?.id||crypto.randomUUID(),done:existing?.done||false};
+  for(const k of ['title','course','type','due'])task[k]=fields[k].value.trim();
+  if(!persist(existing?tasks.map(t=>t.id===editing?task:t):[...tasks,task])){alert($('message').textContent);return}
+  $('editor').close();render('Atividade salva.');focusTask(task.id);
+};
+form.oninput=e=>e.target.setCustomValidity('');
+$('remove').onclick=()=>{if(persist(tasks.filter(t=>t.id!==deleting))){$('confirm').close();render('Atividade excluída.');$('agenda').focus()}else alert($('message').textContent)};
+$('search').oninput=()=>render();$('subject').onchange=$('status').onchange=()=>render();
+window.addEventListener('storage',e=>{if(e.key===key||e.key===null){load();render()}});
+load();render();
+</script></body></html>
