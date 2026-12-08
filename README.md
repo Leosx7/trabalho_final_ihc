@@ -12,10 +12,11 @@ Use **Nova atividade** para registrar o título, a disciplina, o tipo e o prazo.
 
 - [Relatório de IHC e questionário de sete perguntas](docs/AcadOrganiza_IHC.pdf)
 - [Quatro protótipos editáveis no Inkscape](prototipos/)
+- [Planilha com a resposta anonimizada e tabulação](docs/Coleta_anonima.xlsx)
 - [Roteiro de teste e ficha para cada participante](docs/Roteiro_de_usabilidade.pdf)
 - [Vídeo de demonstração](evidencias/demonstracao.mp4)
 
-Os cinco perfis do relatório são hipóteses de projeto. Os itens cadastrados no vídeo são exemplos. A pesquisa com estudantes e as sessões de usabilidade ainda dependem da coleta de dados reais.
+Os cinco perfis do relatório são hipóteses de projeto. Os itens cadastrados no vídeo são exemplos. A coleta exploratória reúne a resposta de um estudante do IFPI. O relatório apresenta o gráfico dessa resposta e, separadamente, um gráfico técnico do funcionamento da agenda. As sessões de usabilidade com participantes ainda não foram realizadas.
 
 ## Verificação técnica
 
